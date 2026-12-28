@@ -12,7 +12,7 @@ describe('config', () => {
       expect(defaults.height).to.be.undefined;
       expect(defaults.labels).to.be.true;
       expect(defaults.colorLabels).to.be.true;
-      expect(defaults.sort).to.be.true;
+      expect(defaults.sort).to.be.false;
       expect(defaults.char).to.equal('█');
       // fill is opt-in, not a default
       expect(defaults.fill).to.be.undefined;

@@ -10,6 +10,7 @@ import * as configBuilder from './config';
 import * as reader from './reader';
 import { CLIOptions } from './types';
 import { calculateBarAreaWidth } from './width-calculator';
+import { listGradients } from './gradients';
 
 function isFilePath(arg: string): boolean {
   try {
@@ -210,8 +211,12 @@ function createParser() {
     .option('color', {
       alias: 'c',
       type: 'string',
-      description: 'Bar color (named, hex, ANSI, "auto" for cycling colors, or gradient(color1,color2,...) for gradients)',
+      description: 'Bar color: name, hex, rgb()/hsl()/oklch(), ANSI, "auto" for cycling, or gradient(a,b[:flags]) / gradient(<preset>)',
       default: ''
+    })
+    .option('list-gradients', {
+      type: 'boolean',
+      description: 'List all available gradient presets'
     })
     .option('theme', {
       alias: 'k',
@@ -362,6 +367,12 @@ async function run() {
   const parser = createParser();
   const argv = parser.argv as unknown as CLIOptions;
   let args = argv._ || [];
+
+  // Handle --list-gradients flag
+  if ((argv as any).listGradients) {
+    listGradients();
+    process.exit(0);
+  }
 
   // Handle --list-themes flag
   if ((argv as any).listThemes) {

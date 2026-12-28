@@ -44,7 +44,8 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
-    "chartscii": "^4.0.4",
+    "chartscii": "^4.0.2",
+    "grfti": "^0.6.0",
     "yargs": "^16.0.3"
   },
   "devDependencies": {

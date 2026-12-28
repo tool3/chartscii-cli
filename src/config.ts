@@ -1,4 +1,5 @@
 import { CustomizationOptions } from './types';
+import { validateColor } from './gradients';
 
 export function getDefaults(): CustomizationOptions {
   return {
@@ -37,7 +38,10 @@ export function getDefaults(): CustomizationOptions {
 function parseColorValue(value: string): string | string[] | Record<string, string> {
   const trimmed = value.trim();
 
-  if (/^gradient\s*\(/i.test(trimmed)) return trimmed;
+  if (/^gradient\s*\(/i.test(trimmed)) {
+    validateColor(trimmed);
+    return trimmed;
+  }
 
   // Split on commas not inside parentheses.
   const parts: string[] = [];
